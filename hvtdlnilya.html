@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Langga 🥰</title>
+    <style>
+        :root {
+            --primary-red: #ff4d6d;
+            --dark-red: #c9184a;
+            --paper: #ffffff;
+            --text-color: #5c0d1f;
+            --bg-color: #ffe5ec;
+        }
+
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: var(--bg-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        /* The container that holds everything */
+        .envelope-wrapper {
+            position: relative;
+            width: 320px;
+            height: 220px;
+            cursor: pointer;
+        }
+
+        /* This acts as a 'mask' so the card is hidden inside */
+        .envelope-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: visible; /* Allows card to slide out top */
+        }
+
+        /* The Envelope Body */
+        .envelope {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--dark-red);
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+
+        /* The Top Flap */
+        .flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 20;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-top: 120px solid var(--primary-red);
+            transform-origin: top;
+            transition: transform 0.4s ease-in-out, z-index 0.4s;
+        }
+
+        /* Front side decorative folds */
+        .envelope::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-bottom: 110px solid #ff758f;
+            border-radius: 0 0 10px 10px;
+            z-index: 15;
+        }
+
+        /* The Message Card - HIDDEN BY DEFAULT */
+        .card {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            width: 300px;
+            height: 200px;
+            background: var(--paper);
+            padding: 25px;
+            box-sizing: border-box;
+            transition: transform 0.6s ease-in-out, opacity 0.3s;
+            text-align: center;
+            border-radius: 5px;
+            z-index: 5; /* Behind everything initially */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            line-height: 1.5;
+            color: var(--text-color);
+            font-weight: 600;
+            opacity: 0; /* Invisible until tap */
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .heart-seal {
+            position: absolute;
+            top: 85px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 25;
+            font-size: 40px;
+            transition: opacity 0.3s;
+        }
+
+        /* OPEN ANIMATION */
+        .envelope-wrapper.open .flap {
+            transform: rotateX(180deg);
+            z-index: 1; /* Moves flap behind everything */
+        }
+
+        .envelope-wrapper.open .card {
+            transform: translateY(-180px); /* Slides up */
+            opacity: 1; /* Becomes visible */
+            z-index: 30; /* Brings to the very front */
+        }
+
+        .envelope-wrapper.open .heart-seal {
+            opacity: 0;
+        }
+
+        .tap-instruction {
+            position: absolute;
+            top: -50px;
+            width: 100%;
+            text-align: center;
+            color: var(--dark-red);
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        p { margin: 0; }
+    </style>
+</head>
+<body>
+
+    <div class="envelope-wrapper" onclick="toggleEnvelope()">
+        <div class="tap-instruction" id="hint">Tap to open 💌</div>
+        <div class="heart-seal">❤️</div>
+        <div class="flap"></div>
+        <div class="envelope"></div>
+        <div class="card">
+            <p>
+                Happy Valentine's Day langga nako🥰 you are my favorite person, my bestfriend, my enemy, and the most beautiful part of my life. Mag.away rata pero dili ta magbulag kay love kaayo tikaw! I LOVE YOU ALWAYS LANGGA NAKO😘❤️❤️
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function toggleEnvelope() {
+            const wrapper = document.querySelector('.envelope-wrapper');
+            const hint = document.getElementById('hint');
+            wrapper.classList.toggle('open');
+            
+            if (wrapper.classList.contains('open')) {
+                hint.style.opacity = "0";
+            } else {
+                hint.style.opacity = "1";
+            }
+        }
+    </script>
+
+</body>
+</html>
